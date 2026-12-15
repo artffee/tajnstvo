@@ -19,3 +19,32 @@
 #sound:before{content:'○ ';color:#f3ce91}
 #sound[aria-pressed=true]:before{content:'● '}
 @media(max-height:730px){#stage{padding-top:16px}#stage #hint{margin:6px 0 15px}.tools{margin-top:9px}}
+#stage #hint{margin-bottom:10px}
+.editions{display:flex;justify-content:center;gap:4%;margin-bottom:17px}
+.editions button,#printDeck{cursor:pointer;background:none;color:#c5c6cf;border:0;border-bottom:1px solid transparent;padding:12px 0;font:14px/1.35 system-ui}
+.editions button[aria-pressed=true]{color:#ffe0a6;border-bottom-color:currentColor}
+.cobalt .editions button[aria-pressed=true],.cobalt #stage h1{color:#c1ceff}
+.cobalt .machine{border:1px solid #fff9e9;background:linear-gradient(115deg,#c7c9cd,#fffdf7 28%,#d1d2d7 85%,#a7a9ac);box-shadow:0 5px 0 #737680,0 16px 40px #0006}
+.cobalt .rail{color:#222838}
+.cobalt #dial{box-shadow:0 -3px #20389e,0 -5px #f4eddd,0 -7px #233caa,0 3px 8px #11163044}
+.cobalt #dial .card{background:linear-gradient(#fffdf6,#f6f1e7 50%,#fffcf5 50%,#fdf9f1);box-shadow:inset 0 0 14px #b19d7226}
+.cobalt #dial .upper{font-family:Arial,sans-serif;color:#4f4e54;font-size:7cqw}
+.cobalt #dial .open .upper{text-decoration:line-through 1.6px #1733b3}
+.cobalt #dial :is(.lower,.tag,.sig){color:#132eaa}
+.cobalt #dial .card:after{background:linear-gradient(90deg,#777a8a 3%,#c9c4ba 3% 97%,#777a8a 97%);height:2px;top:calc(50% - 1px)}
+.cobalt #draw{background:#1736ad;color:#fff;border-color:#0f288b}
+.cobalt #sound:before{color:#bbccff}
+#printOnly{display:none}
+@page{size:A4;margin:13mm 30mm}
+@media print{
+ body.market.shift{background:white;margin:0;padding:0}
+ body.shift>*:not(#printOnly){display:none!important}
+ #printOnly{display:block!important;color:#624111}
+ .cobalt #printOnly{color:#132eaa}
+ #printOnly article{box-sizing:border-box;border:0.2mm dashed #aaa;width:150mm;height:85mm;break-inside:avoid;display:flex;flex-direction:column;justify-content:space-between;padding:6mm 9mm;margin:0 0 5mm}
+ #printOnly article:nth-child(3n){break-after:page;margin:0}
+ #printOnly small{font:9pt monospace;letter-spacing:2pt}
+ #printOnly small:last-child{text-align:right}
+ #printOnly del{font:15pt Arial;color:#444}
+ #printOnly em{font:italic 23pt/1.09 Georgia,serif}
+}
