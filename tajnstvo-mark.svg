@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#ffda98">
+  <title>Tajnstvo</title>
+  <circle cx="32" cy="32" r="31" fill="#0b1125"/>
+  <path d="M22 5A29 29 0 0 0 23 59M42 5A29 29 0 0 1 41 59" stroke="#f3c987" stroke-width="2.8" fill="none"/>
+  <path d="M32 0C33 7 34 8 41 10C34 11 33 13 32 19C31 13 30 11 23 10C30 8 31 7 32 0Z" fill="#aabfff"/>
+  <path d="M12 17Q32 24 52 17L49 31Q46 23 36 25L35 42Q35 47 41 48L32 52L23 48Q29 47 29 42L28 25Q18 23 15 31Z"/>
+  <circle cx="32" cy="59" r="3.6" fill="#aabfff"/>
+</svg>

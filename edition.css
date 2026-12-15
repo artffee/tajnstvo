@@ -92,11 +92,12 @@
 @media(max-width:360px){.market .site-header .site-brand{font-size:12px}.folk .folio h2{font-size:35px}}
 }
 @media screen{
-.market .site-header .site-brand>span:first-child{font-size:0;display:block;width:25px;height:28px;position:relative;flex:none}
-.market .site-header .site-brand>span:first-child:before{content:'';position:absolute;inset:2px 0 2px 1px;border-radius:50%;box-shadow:inset 6px -2px #f1c488;transform:rotate(-16deg)}
-.market .site-header .site-brand>span:first-child:after{content:'';position:absolute;top:6px;left:11px;width:13px;height:15px;background:#a9ebdc;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 38%)}
 .welcome .hero-actions .btn span[aria-hidden]{font-size:0;width:10px;height:10px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin-bottom:4px}
 .folk .by-season button[aria-pressed=true]{color:#ffac91;border-color:currentColor}
 .market .site-footer .site-brand{font-family:Georgia,serif}
 .market .site-footer .site-brand+p{display:none}
 }
+
+.market .site-brand .tajnstvo-mark{width:34px;height:34px;flex:none}
+@media(max-width:600px){.market .site-brand .tajnstvo-mark{width:27px;height:27px}}
+@media(max-width:360px){.market .site-brand .tajnstvo-mark{width:23px;height:23px}}
