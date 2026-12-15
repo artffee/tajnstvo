@@ -1,0 +1,47 @@
+.motto{font:italic 20px/1.45 Georgia;color:var(--amber-soft);max-width:38ch;margin:16px 0}
+.paths,.shortcuts{display:grid;border-top:1px solid #554235}
+.shortcuts{margin-top:16px}
+.paths a,.shortcuts a,.journey article a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;color:var(--cream);border-bottom:1px solid #393333}
+.paths a{font:clamp(22px,3vw,34px)/1.28 Georgia}
+.paths i,.shortcuts i,.journey i,.paths a:hover,.shortcuts a:hover,.journey article a:hover{color:var(--amber-soft)}
+.market [data-count]{margin:20px auto;color:var(--cream);font-size:15px}
+[data-count] strong{color:var(--amber-soft);font:24px Georgia}
+[data-count] small{color:#bab6ae}
+.journey article,.journey footer{max-width:870px;margin:auto;padding:36px clamp(20px,5vw,56px)}
+.journey .opening{position:relative;padding:26px 0 32px;border-bottom:1px solid #584636;margin-bottom:26px}
+.opening:before{content:'';position:absolute;right:0;top:10px;width:clamp(62px,13vw,132px);aspect-ratio:1;border:1px solid #a87c51;border-radius:50%;background:radial-gradient(circle at 62% 38%,#101117 0 28%,transparent 29%),radial-gradient(circle,#ffb37a 0 37%,transparent 38%);outline:1px dotted #99704c;outline-offset:6px;pointer-events:none}
+.journey .opening h1{font-size:clamp(38px,6vw,72px);max-width:78%;margin:18px 0;line-height:1.04;overflow-wrap:anywhere}
+.journey .opening p{max-width:52ch;font-size:18px}
+.journey .eyebrow{max-width:70%}
+.journey h2{margin-top:40px;font-size:clamp(28px,4vw,40px)}
+.journey article p,.journey label{font-size:17px;line-height:1.65}
+.journey .choices{display:flex;gap:8px;flex-wrap:wrap}
+.journey article button{padding:12px 16px;font:inherit;min-height:46px;color:var(--cream);background:transparent;border:1px solid #786550;border-radius:4px;white-space:normal}
+.journey article button:hover{border-color:var(--amber-soft)}
+.journey article button[aria-pressed=true],.journey article .export{background:var(--amber-soft);color:#14100e}
+.journey blockquote{margin:28px 0;padding-left:22px;border-left:1px solid var(--amber);font:italic clamp(24px,3vw,32px)/1.38 Georgia;color:var(--amber-soft)}
+.journey .task{display:flex;align-items:flex-start;gap:16px;border-bottom:1px solid #37343a;padding:15px 0;cursor:pointer}
+.journey .task input{appearance:auto;width:21px;height:21px;flex:none;margin:4px 0;accent-color:var(--amber-soft)}
+.journey .task input:checked+span{color:#aaa69b;text-decoration:line-through}
+.journey .meter{display:flex;align-items:center;gap:20px}
+.journey progress{accent-color:var(--amber);flex:1;min-width:0}
+.journey details{padding:0 0 14px;border-bottom:1px solid #564738;margin:18px 0}
+.journey summary{cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:12px 0;font:clamp(23px,3vw,32px)/1.28 Georgia}
+.journey summary i{font-size:17px}
+.journey summary:after{content:'+';margin-left:auto;color:var(--amber-soft)}
+.journey details[open] summary:after{content:'−'}
+.journey details label{display:block;margin:22px 0 6px}
+.journey textarea{display:block;color:var(--cream);width:100%;margin-top:16px;border:1px solid #786550;background:#14151b;font:inherit;padding:12px}
+.journey textarea:focus-visible{outline:2px solid var(--cyan)}
+.journey .export,.journey .print{margin:20px 10px 0 0}
+.journey .written{display:none}
+@media(max-width:600px){.journey .opening h1{max-width:100%;margin-top:44px}.journey .choices button{flex:1 1 43%;padding:10px 6px;font-size:15px}.journey .opening{padding-top:12px}.journey .eyebrow{font-size:11px}.journey article{padding-top:22px}}
+@media print{
+body.market.journey,body.market.journey *{color:black!important;background:white!important}
+body.market.journey main>article{display:block!important;padding:0}
+.journey article>:not(.printing),.journey .printing :is(button,textarea,output),.journey summary:after{display:none!important}
+.journey .printing .written{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:8cm}
+}
+.journey #answer section{padding:0;margin:0}
+.journey #answer h2{margin-top:28px}
+.journey .opening p{margin-bottom:0}
