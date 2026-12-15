@@ -23,8 +23,8 @@
   function localize() {
     const bg = document.documentElement.lang === 'bg';
     document.querySelectorAll('[data-lesson]').forEach(a => a.href = bg ? '/promeni-realnostta-si' : '/change-your-reality');
-    document.title = bg ? 'Безплатна натална карта и астрологични доклади | Тайнството' : enTitle;
-    const desc = bg ? 'Открий своя слънчев знак, лунен знак и асцендент. Разгледай личния си доклад и опитай безплатно упражнение за промяна на ежедневието.' : enDesc;
+    document.title = bg ? 'Безплатна натална карта, PDF доклад и звездна карта | Тайнството' : enTitle;
+    const desc = bg ? 'Открий своя слънчев знак, лунен знак и асцендент. Изтегли безплатен PDF доклад на български или английски и звездна карта на английски.' : enDesc;
     document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]').forEach(m => m.content = desc);
     document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(m => m.content = document.title);
     document.querySelector('meta[property="og:locale"]').content = bg ? 'bg_BG' : 'en_US';

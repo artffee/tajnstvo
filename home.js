@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const E=window.TajnstvoEngine,B=window.TajnstvoBirth,U=window.TajnstvoUI,C=window.TajnstvoCommerce;
+  const E=window.TajnstvoEngine,B=window.TajnstvoBirth,U=window.TajnstvoUI;
   const form=document.querySelector('#birthForm'),cityInput=document.querySelector('#birthCity'),list=document.querySelector('#cityResults');
   const status=document.querySelector('#formStatus'),result=document.querySelector('#previewResult'),button=document.querySelector('#previewButton');
   let selected=null,options=[],active=-1,searchAbort=null,timer=null,chart=null,busy=false;
@@ -64,7 +64,7 @@
     const utc=B.toUTC(d.birthDate,localTime,selected.timeZone,d.occurrence);
     const p={name:d.name.trim().slice(0,80),birthDate:d.birthDate,birthTime:localTime,timeUnknown:unknown,cityName:selected.name,lat:selected.lat,lon:selected.lon,timeZone:selected.timeZone,occurrence:d.occurrence,tz:B.offsetAt(+utc,selected.timeZone)};
     E.writeProfile(p);chart=E.getNatalChart();
-    try{sessionStorage.setItem('tajnstvo:profile',JSON.stringify(p));}catch{message('The preview works, but this browser cannot save your details across checkout.','Прегледът работи, но браузърът не може да запази данните при плащане.',true);}
+    try{sessionStorage.setItem('tajnstvo:profile',JSON.stringify(p));}catch{message('The preview works, but this browser cannot save your details after refreshing.','Прегледът работи, но браузърът не може да запази данните след презареждане.',true);}
     return chart;
   }
   function paintPreview(){
@@ -91,60 +91,65 @@
     e.preventDefault();if(busy)return;button.disabled=true;
     try{createChart();paintPreview();message('Your free reading is ready.','Безплатното ти четене е готово.');result.focus({preventScroll:true});result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}catch(err){errorFor(err);}finally{button.disabled=false;}
   });
-  function paintOffers(){
-    const checkout=document.querySelector('#checkoutStatus');
-    checkout.textContent=C.status.paymentsReady?U.choose('Secure Stripe checkout · one-time purchase · 7-day refund','Сигурно плащане чрез Stripe · еднократна покупка · 7-дневен срок за възстановяване'):U.choose('PDF purchases are being prepared. Your personal preview and all free tools are available.','Подготвяме покупките на PDF. Личният преглед и всички безплатни инструменти са достъпни.');
-    document.querySelectorAll('[data-product]').forEach(b=>{b.disabled=busy||!C.status.paymentsReady;b.textContent=C.has(b.dataset.product)?U.choose('Download again','Изтегли отново'):C.status.paymentsReady?U.choose('Continue to checkout →','Продължи към плащане →'):U.choose('Purchases opening soon','Покупките ще бъдат достъпни скоро');});
-  }
+  const notice=document.querySelector('#downloadStatus');
   const reportLanguage=document.querySelector('#reportLanguage');
-  try{reportLanguage.value=localStorage.getItem('tajnstvo:reportLanguage')||U.lang;}catch{reportLanguage.value=U.lang;}
-  reportLanguage.addEventListener('change',()=>{try{localStorage.setItem('tajnstvo:reportLanguage',reportLanguage.value);}catch{}});
+  reportLanguage.value=U.lang;
+  function paintOffers(){
+    document.querySelectorAll('[data-product]').forEach(b=>b.disabled=busy);
+    reportLanguage.disabled=busy;
+  }
   const loaded=new Map();
   function loadScript(src){if(loaded.has(src))return loaded.get(src);const p=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('PDF_LOAD_FAILED'));document.head.append(s);});loaded.set(src,p);p.catch(()=>loaded.delete(src));return p;}
   async function download(product){
-    const verification=await C.verify();if(!C.has(product))throw new Error('PAYMENT_NOT_VERIFIED');
+
     await loadScript('/vendor/jspdf.js');await loadScript('/report.js');await loadScript('/starmap.js');
-    if(product==='report'||product==='bundle'){if(reportLanguage.value==='bg'){await loadScript('/report-bg.js');await window.TajnstvoBulgarianReport.generate(chart);}else await window.TajnstvoReport.generatePdfReport(chart,null);}
-    if(product==='starmap'||product==='bundle')await window.tajnstvoStarMap(chart);
-    message('Your PDF is ready. Keep this tab open to download it again.','PDF файлът е готов. Остави раздела отворен за повторно изтегляне.');
+    if(product==='report'){if(reportLanguage.value==='bg'){await loadScript('/report-bg.js');await window.TajnstvoBulgarianReport.generate(chart);}else await window.TajnstvoReport.generatePdfReport(chart,null);}
+    if(product==='starmap')await window.tajnstvoStarMap(chart);
+    notice.textContent=U.choose('Your PDF is ready. Check your downloads.','Файлът е готов. Провери изтеглените файлове.');
   }
   document.querySelectorAll('[data-product]').forEach(b=>b.addEventListener('click',async()=>{
     if(busy)return;
+    notice.textContent='';
     try{
       createChart();paintPreview();
-      if(chart.profile.timeUnknown){message('A known birth time is needed for the full report and star map. Your free preview remains available.','За пълния доклад и звездната карта е нужен известен час. Безплатният преглед остава достъпен.',true);form.scrollIntoView({block:'center'});return;}
-      // Payment return must be able to recover the details; do not charge if tab storage is blocked.
-      if(!sessionStorage.getItem('tajnstvo:profile'))throw new Error('STORAGE_UNAVAILABLE');
-      busy=true;paintOffers();message('Preparing your download or secure checkout…','Подготвяме изтеглянето или сигурното плащане…');
-      await C.verify();if(C.has(b.dataset.product))await download(b.dataset.product);else await C.checkout(b.dataset.product,U.lang);
+      if(chart.profile.timeUnknown){
+        const hint=U.choose('The full PDFs need a birth time. You can print your limited reading above.','За пълните PDF файлове е нужен час на раждане. Можеш да разпечаташ краткия прочит по-горе.');
+        notice.textContent=hint;
+        return;
+      }
+      busy=true;paintOffers();
+      notice.textContent=U.choose('Creating your PDF…','Създаваме твоя PDF файл…');
+      await download(b.dataset.product);
+      if(typeof window.va==='function')window.va('event',{name:'pdf_generated',data:{edition:b.dataset.product==='report'?reportLanguage.value:'map'}});
     }catch(err){
-      if(['CITY_REQUIRED','INVALID_DATE','AMBIGUOUS_TIME','NONEXISTENT_TIME'].includes(err.message)){errorFor(err);form.scrollIntoView({block:'center'});}
-      else if(err.message==='STORAGE_UNAVAILABLE')message('This browser blocks tab storage. Enable it before purchasing so your details can be restored.','Браузърът блокира съхранението в раздела. Разреши го преди покупка, за да възстановим данните.',true);
-      else message('We could not complete this step. No second purchase is needed for a download problem; try again or visit Help.','Стъпката не завърши. Не е нужна повторна покупка при проблем с изтегляне; опитай отново или виж „Контакт“.',true);
+      if(['CITY_REQUIRED','INVALID_DATE','AMBIGUOUS_TIME','NONEXISTENT_TIME'].includes(err.message)){
+        errorFor(err);notice.textContent=status.textContent;form.scrollIntoView({block:'center'});
+      }else notice.textContent=U.choose('Could not create the file. Try again or contact support.','Не успяхме да създадем файла. Опитай пак или се свържи с нас.');
     }finally{busy=false;paintOffers();}
   }));
   document.querySelector('#printPreview').addEventListener('click',()=>window.print());
-  document.addEventListener('tajnstvo:language',()=>{paintOffers();paintPreview();if(selected)confirmCity(selected);if(chart)message('Your free reading is ready.','Безплатното ти четене е готово.');});
-  C.subscribe(paintOffers);
-  (async()=>{
+  document.addEventListener('tajnstvo:language',()=>{
+    if(!busy)reportLanguage.value=U.lang;
+    notice.textContent='';paintPreview();if(selected)confirmCity(selected);
+    if(chart)message('Your free reading is ready.','Безплатният прочит е готов.');
+  });
     try{
       const p=JSON.parse(sessionStorage.getItem('tajnstvo:profile')||'null');
       if(p){for(const key of ['name','birthDate','birthTime','cityName','occurrence'])if(form.elements[key])form.elements[key].value=p[key]||'';form.elements.timeUnknown.checked=!!p.timeUnknown;form.elements.birthTime.disabled=!!p.timeUnknown;document.querySelector('#unknownTimeNote').hidden=!p.timeUnknown;selected={name:p.cityName,lat:p.lat,lon:p.lon,timeZone:p.timeZone};createChart();paintPreview();}
     }catch{}
-    await C.init();
-    const params=new URLSearchParams(location.search),id=params.get('session_id');
-    // Strip old unlock claims without accepting them.
-    if(params.has('unlock')){params.delete('unlock');history.replaceState({},'',location.pathname+(params.size?'?'+params:'')+location.hash);}
-    if(params.get('checkout')==='cancelled')message('Checkout was cancelled. Your free reading is still here.','Плащането е отменено. Безплатното ти четене остава тук.');
-    if(!id)return;
-    message('Checking payment confirmation…','Проверяваме потвърждението за плащане…');
-    try{
-      let checked;
-      for(let attempt=0;attempt<6;attempt++){checked=await C.verify(id);if(!checked.pending)break;await new Promise(r=>setTimeout(r,2000));}
-      if(checked.pending){message('Payment confirmation is still pending. Keep this tab and refresh shortly, or contact support with your receipt. Do not pay again.','Потвърждението още се обработва. Запази раздела и презареди след малко или се свържи с поддръжката с разписката. Не плащай отново.',true);return;}
-      params.delete('session_id');history.replaceState({},'',location.pathname+(params.size?'?'+params:'')+'#reading');
-      if(chart){busy=true;paintOffers();await download(C.has('bundle')?'bundle':C.has('report')?'report':'starmap');}
-      else message('Purchase verified. Re-enter your birth details to download; you will not be charged again in this browser.','Покупката е потвърдена. Въведи отново данните си за изтегляне; няма да бъдеш таксуван повторно в този браузър.');
-    }catch{message('Payment could not be verified yet. Keep your receipt and try again; do not pay twice.','Плащането още не може да бъде потвърдено. Запази разписката и опитай отново; не плащай втори път.',true);}finally{busy=false;paintOffers();}
-  })();
+  fetch('/api/status',{cache:'no-store'}).then(r=>r.json()).then(({supportEmail})=>{
+    if(!supportEmail || !/^[a-z0-9._%+-]+@[a-z0-9.-]+$/i.test(supportEmail))return;
+    function invitation(){
+      const subject=U.choose('Tajnstvo daily letter · English','Писмо от Тайнството · Български');
+      const body=U.choose('Please add this email address to the waiting list for the daily Tajnstvo reflection in English.','Моля, запишете този имейл в списъка на чакащите за ежедневното послание от Тайнството на български.');
+      document.getElementById('join-mail').href='mailto:'+supportEmail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      document.getElementById('mail-list').hidden=false;
+    }
+    invitation();document.addEventListener('tajnstvo:language',invitation);
+  }).catch(()=>{});
+  const params=new URLSearchParams(location.search);
+  if(['session_id','unlock','checkout'].some(k=>params.has(k))){
+    for(const k of ['session_id','unlock','checkout'])params.delete(k);
+    history.replaceState({},'',location.pathname+(params.size?'?'+params:'')+location.hash);
+  }
 })();
