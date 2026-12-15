@@ -8,6 +8,7 @@ for(const file of await readdir(root)){
     if(/<body[^>]*class=["']market\b/.test(html) && !html.includes('/sky.js')){
       html=html.replace('</head>','<link rel="stylesheet" href="/sky.css"><script defer src="/sky.js"></script></head>');
     }
+    if(html.includes("/sky.js"))html=html.replace("</head>",'<link rel="stylesheet" href="/edition.css"></head>');
     await writeFile(join(root,'public',file),html);
     continue;
   }
