@@ -1,0 +1,59 @@
+@media screen{
+body.market{isolation:isolate;background:#06080e;--amber-soft:#9eeadf;--amber:#9eeadf}
+#night{position:fixed;inset:0;pointer-events:none;z-index:-1;width:100%;height:100%;background:radial-gradient(ellipse at 75% 33%,#121a315c,transparent 58%)}
+.market .site-header{background:#070a10e8}
+.market .site-brand>span,.market .language button[aria-pressed=true],.market .eyebrow,.market .welcome h1 em,.market .motto{color:#a7e9dd}
+.market main>.welcome{max-width:1450px;grid-template-columns:46% 54%;gap:0;padding:clamp(38px,6vh,80px) 5vw;min-height:min(785px,calc(100svh - 90px))}
+.market .welcome h1{font-size:clamp(60px,7vw,106px);line-height:.98;letter-spacing:-.047em;margin:24px 0}
+.market .welcome h1 em{font-style:italic}
+.market .welcome .btn--solid{background:#afeadc;border:1px solid #afeadc;color:#071311;border-radius:3px}
+.market .welcome .btn--solid:hover{background:#e2fff7}
+.market .welcome .text-button{color:#ece8df}
+.market .welcome-description{max-width:41ch}
+.market .motto{font-size:18px}
+.market .welcome .shortcuts{border:0;max-width:26rem}
+.market .welcome .shortcuts a{border-color:#9eeadf40;padding:10px 0}
+.bloom{width:100%;position:relative;aspect-ratio:1;pointer-events:none;color:#b0f4e3;container-type:inline-size}
+.bloom canvas,.bloom svg{position:absolute;width:100%;height:100%;inset:0}
+.bloom svg{stroke-width:.85;opacity:.72}
+.bloom span{position:absolute;font:clamp(9px,1.9cqw,13px)/1.2 var(--mono);letter-spacing:.09em}
+.bloom span:nth-of-type(1){right:6.5%;bottom:85%}
+.bloom span:nth-of-type(2){left:5%;bottom:69%}
+.bloom span:nth-of-type(3){right:6%;top:82%}
+#sky-control{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:14px;z-index:45;width:44px;height:44px;border:1px solid #abead666;background:#080e18ed;color:#b9f4e6;border-radius:50%;display:grid;place-items:center;padding:0}
+#sky-control svg{width:17px;height:17px;fill:currentColor}
+.market:has(dialog[open]) #sky-control{display:none}
+@media(max-width:760px){
+.market main>.welcome{padding:28px 22px 40px;display:grid;grid-template-columns:100%;min-height:0}
+.welcome-copy{display:contents}
+.market .welcome h1{margin:12px 0 0;font-size:clamp(42px,12.7vw,72px);line-height:1.02}
+.market .welcome .eyebrow,.market .welcome h1,.market .welcome-description,.market .motto{text-align:center;justify-self:center}
+.market .welcome .eyebrow{margin:0}
+.bloom{grid-row:3;justify-self:center;width:min(100vw,390px,46svh);margin:-12px 0 -18px}
+.market .welcome-description{margin:0;font-size:16px;line-height:1.5}
+.market .welcome .motto{grid-row:6;margin:10px 0;font-size:17px}
+.market .welcome .hero-actions{justify-content:center;gap:12px;margin:18px 0 4px}
+.market .welcome .quiet{text-align:center}
+.market .welcome .shortcuts{width:100%;justify-self:center}
+#sky-control{right:9px;bottom:10px}
+}
+}
+@media print{#night,#sky-control,.bloom{display:none!important}}
+@media screen{
+.site-header #sky-control{position:static;flex:none;order:1;border:0;background:transparent}
+.market .motto{max-width:100%;text-wrap:balance}
+@media(max-width:900px){
+.market .site-header{gap:6px;padding:10px 14px;flex-wrap:wrap}
+.market .site-brand{margin-right:auto}
+.market .site-header .language{order:2}
+.market .site-header .menu-toggle{display:block;order:3;min-height:44px;background:transparent;color:var(--cream);padding:8px 10px;border:1px solid #456463;border-radius:4px}
+.market .site-header #mainNav{display:none;order:4;flex-direction:column;align-items:stretch;width:100%;margin:0;gap:6px}
+.market .site-header #mainNav.is-open{display:flex}
+}
+@media(max-width:380px){
+.market .site-header{gap:2px;padding:8px}
+.market .site-header .language button{min-width:32px}
+.market .site-header .menu-toggle{padding:7px}
+.market .site-header .site-brand{font-size:11px;gap:4px}
+}
+}
