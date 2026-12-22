@@ -1,0 +1,50 @@
+@media screen{
+html body:not(.portal){--paper:#fff1d9;--amber:#e6c591;--amber-soft:#f0d7ae;--cyan:#e5ca9f;--thread:#e5bc7e;--hair:#daba843d;--line:#c8b69836;--muted:#abbac9;--warm:#dfd7ca;--ink:#07101b;background:#050b14;color:#f7ecda;isolation:isolate}
+body:not(.portal):before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:linear-gradient(to bottom,transparent 25%,#050b14 92%),linear-gradient(to right,#040a13 10%,#040a13b8 53%,#040a1333),url(/orbit.jpg) 70% top/cover no-repeat}
+body.market #night{opacity:.63;background:transparent}
+body.market .site-header,body .topbar{background:#040b15e8;border-color:var(--line);backdrop-filter:blur(16px)}
+body.market .site-header .site-brand,body .brand__name{font:18px Georgia,serif;color:#f3e7d4;letter-spacing:.11em}
+body.market .site-header .language button[aria-pressed=true],body.market .eyebrow,body.market h1 em,body.market h2 em,body.market #sky-control,body.market .text-button,body.market nav a[aria-current=page]{color:#efd3a4}
+body.market .site-header nav.is-open{background:#091320}
+body.market h1,body.market h2,body.market h3,body .section__title,body .hero__headline{color:#f8efdf;font-family:Georgia,serif;letter-spacing:-.032em;text-shadow:0 2px 18px #020711aa}
+body.market p,body.market .room-intro,body.market .quiet,body .hero__sub{color:#c8d1d9}
+body.market .eyebrow{letter-spacing:.14em;font-size:12px}
+body.market .btn,body .reader-card .btn{border-radius:28px;letter-spacing:0;padding:13px 22px}
+body.market .btn.btn--solid,body .btn.btn--solid{background:#eed4a9;border:1px solid #eed4a9;color:#081422}
+body.market .btn.btn--solid:hover,body .btn.btn--solid:hover{background:#fff0d7}
+body.market .btn--ghost{color:#f1d8ae;border-color:#e4c8988c}
+body.market :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select){background-color:#07111fea;border:1px solid #bca67e70;border-radius:8px;color:#fff4de;min-width:0;font-size:max(16px,1em)}
+body.market :is(input,textarea,select):focus{outline:2px solid #f3d09f;outline-offset:2px}
+body.market .reading-intro h1,body.market .personal-room h1,body.market .directory h1,body.market .opening h1,body.market .document-page h1{font-size:clamp(38px,5.2vw,75px);line-height:1.04;margin:0 0 24px;text-wrap:balance}
+body.market #reading{padding-top:clamp(42px,6vw,88px);gap:clamp(25px,5vw,68px);grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr)}
+body.market #reading .reading-form-wrap,body.market .partner-form,body.market .practice-grid>article,body .reader-card,body .ritual__panel{background:#0b1624ed;border:1px solid #dac39447;border-radius:16px;padding:clamp(18px,3vw,38px);min-width:0}
+body.market .reading-intro p,body.market .room-intro,body.market .opening p{max-width:52ch}
+.sample-orbit{background:none;color:#f2d39d;padding:5px 0;border:none;border-bottom:1px solid #d5b67c88;font:16px/1.5 system-ui}
+body.market .personal-room,body.market .room-hero,body.market .reading-section,body.market .document-page,.journey .opening,.folk .almanac>header,.book .binding,body .hero__copy{animation:appear .65s ease-out}
+@keyframes appear{from{opacity:.4;translate:0 9px}to{opacity:1;translate:0}}
+body.market .document-page,body.market.journey article{background:linear-gradient(180deg,#06101a8c,#07101be8);border-color:#e2c89d42}
+body.market .document-page{padding-inline:clamp(20px,5vw,74px);max-width:940px}
+body.market .document-page section{border-top:1px solid var(--hair);padding-top:18px}
+body.market .document-page h2{color:#e5c692}
+body.market .experience-tile,body.market .offer-card,body.market .paths a,body.market .prompt{border-color:var(--hair);background:linear-gradient(135deg,#102033bc,#07121e99);border-radius:12px;padding:24px}
+body.market .experience-tile:hover,body.market .paths a:hover{background:#14273b}
+body.market .machine{background:linear-gradient(130deg,#203247,#080f1c,#132236)}
+body.market .almanac>header,body.market .binding{border-color:var(--hair)}
+body .topbar a:hover,body.market a:hover{color:#f0c992}
+body .hero,body #top .section,body .reader{background-color:transparent}
+.directory{width:min(90%,1230px);margin:auto;padding:clamp(48px,7vw,105px) 0}
+.directory .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin-top:55px}
+.market .catalog h2{font-size:clamp(25px,2.4vw,36px);color:var(--amber-soft)}
+.catalog section{min-width:0}
+.catalog a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0;border-bottom:1px solid var(--hair);color:#f7efe0;font:17px/1.5 system-ui;text-decoration:none}
+.catalog i{font-style:normal;color:var(--amber)}
+.catalog a:hover{color:#ffdc99;border-color:currentColor}
+body .orbit-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 32px;width:min(92%,1160px);border-block:1px solid #efce9444;margin:32px auto;padding:24px 8px;font:15px/1.5 system-ui}
+body .orbit-nav a{color:#e9cca0;text-decoration:none}body .orbit-nav a:hover{text-decoration:underline}
+body .orbit-nav [lang=bg],html[lang^=bg] body .orbit-nav [lang=en]{display:none}
+html[lang^=bg] body .orbit-nav [lang=bg]{display:inline}
+@media(max-width:900px){.directory .catalog{grid-template-columns:1fr;gap:30px;margin-top:28px}body.market #reading{grid-template-columns:minmax(0,1fr)}body.market .site-header .site-brand{font-size:14px;letter-spacing:.05em}body.market #reading .reading-form-wrap{padding:18px 14px}body.market .site-header nav.is-open{background:#07111d}body:not(.portal):before{background:linear-gradient(180deg,#02091372,#050b14ee 66%),linear-gradient(90deg,#050b14df,transparent),url(/orbit.jpg) 81% top/auto 510px no-repeat}body.market .directory h1{font-size:44px}body .orbit-nav{gap:16px;font-size:14px}body.market .practice-grid>article{padding:16px}}
+@media(prefers-reduced-motion:reduce){body *{animation:none!important;transition:none!important}}
+}
+@media print{.orbit-nav,.sample-orbit{display:none!important}}
+@media screen and (max-width:520px){body.market .birth-grid{grid-template-columns:minmax(0,1fr)}body.market .birth-grid input{max-width:100%;width:100%}body.market .birth-grid input[type=checkbox]{width:auto}}
