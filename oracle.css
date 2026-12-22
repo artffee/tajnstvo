@@ -1,0 +1,14 @@
+body.market:has(.oracle):before{background:radial-gradient(ellipse at 70% 40%,#12283a,transparent 58%),#040b14}
+body.market main.oracle{display:grid;grid-template-columns:1fr 1fr;width:min(90%,1170px);margin:clamp(42px,6vw,104px) auto;gap:7vw;align-items:start}
+body.market .oracle h1,.market .oracle time{font:500 13px/1.6 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#edd09e;margin:0 0 8px}
+.market .oracle time{letter-spacing:.05em;color:#aabed2}
+.market .oracle #thought{font:clamp(35px,4vw,64px)/1.13 Georgia,serif;color:#fff4dc;letter-spacing:-.03em;margin:28px 0}
+.market .oracle .note,.market .oracle #hint,.market .oracle #result{font:16px/1.55 system-ui;max-width:42ch;margin:18px 0}
+.market .oracle .note{color:#bbcad5;font-size:15px}
+.oracle .btn{cursor:pointer}.oracle #light:disabled{opacity:.82}
+.market .oracle a,.market .oracle #result{color:#f3d09a}
+.oracle canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #efcd9947}
+.market .oracle h2{margin:0 0 18px;font-size:32px}
+.under{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px;flex-wrap:wrap}
+.under strong{font:20px Georgia;color:#f0d7ae}
+@media(max-width:800px){body.market main.oracle{grid-template-columns:minmax(0,1fr);gap:44px;max-width:545px}.oracle #light{width:100%}.market .oracle .btn{font-size:15px;padding:12px 17px}}
