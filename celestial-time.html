@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celestial Time — Tajnstvo</title>
+<meta name="description" content="Travel through a three-dimensional timeline of the zodiac and planetary positions. Explore planetary motion and compare your birth sky, privately in your browser.">
+<meta name="theme-color" content="#07101b"><link rel="canonical" href="https://tajnstvoto.com/celestial-time">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/celestial-time.css">
+<script defer src="/birth.js"></script><script defer src="/engine.js"></script><script defer src="/ui.js"></script><script defer src="/celestial-time.js"></script>
+</head>
+<body class="celestial-time">
+<a class="skip-link" href="#main" data-en="Skip to the timeline" data-bg="Към небесната карта">Skip to the timeline</a>
+<header class="ct-header">
+<a class="ct-brand" href="/"><img src="/tajnstvo-mark.svg" width="32" height="32" alt=""><span>TAJNSTVO <small>ТАЙНСТВОТО</small></span></a>
+<nav aria-label="Navigation"><a href="/paths" data-en="Explore" data-bg="Разгледай">Explore</a><a href="/reading" data-en="My birth sky" data-bg="Моето небе">My birth sky</a></nav>
+<div class="ct-language" aria-label="Language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="bg" aria-pressed="false">БГ</button></div>
+</header>
+<main id="main" class="ct-main">
+<section class="ct-intro">
+<div><p class="ct-kicker" data-en="AN ATLAS OF THE MOVING SKY" data-bg="АТЛАС НА ДВИЖЕЩОТО СЕ НЕБЕ">AN ATLAS OF THE MOVING SKY</p><h1><span data-en="Celestial" data-bg="Небесно">Celestial</span> <em data-en="time." data-bg="време.">time.</em></h1></div>
+<p data-en="The sky never stands still. Move through time, follow the planetary paths and find the moment you want to explore." data-bg="Небето никога не спира. Пътувай във времето, проследи пътищата на планетите и открий мига, който искаш да разгледаш.">The sky never stands still. Move through time, follow the planetary paths and find the moment you want to explore.</p>
+</section>
+<section class="ct-console" aria-label="Celestial timeline">
+<div class="ct-topline"><div><p class="ct-kicker" data-en="OBSERVATION DATE · UTC" data-bg="ДАТА НА НАБЛЮДЕНИЕ · UTC">OBSERVATION DATE · UTC</p><h2 id="ct-date-text">—</h2></div><div class="ct-views" role="group" aria-label="Chart view"><button id="ct-view3d" type="button" aria-pressed="true" data-en="3D flow" data-bg="3D поток">3D flow</button><button id="ct-view2d" type="button" aria-pressed="false" data-en="Zodiac wheel" data-bg="Зодиак">Zodiac wheel</button></div></div>
+<div class="ct-stage" id="ct-stage">
+<canvas id="ct-canvas" role="img" aria-label="Interactive zodiac timeline; positions also appear in the planet list below"></canvas>
+<div class="ct-stage-tip"><span class="ct-dot"></span><span id="ct-tip" data-en="Drag to rotate · use controls to travel" data-bg="Завърти с плъзгане · пътувай с контролите">Drag to rotate · use controls to travel</span></div>
+<div class="ct-camera" role="group" aria-label="Camera"><button id="ct-rotate" type="button" aria-label="Rotate chart" title="Rotate chart">⟳</button><button id="ct-zoom-in" type="button" aria-label="Zoom in">+</button><button id="ct-zoom-out" type="button" aria-label="Zoom out">−</button><button id="ct-reset" type="button" aria-label="Reset camera" title="Reset camera">⌂</button></div>
+</div>
+<div class="ct-scrubber">
+<div class="ct-play-row"><div class="ct-playgroup"><button id="ct-play" type="button" class="ct-play" aria-pressed="false" data-en="▶ Play" data-bg="▶ Пусни">▶ Play</button><button id="ct-prev" type="button" aria-label="Previous day">− 1d</button><button id="ct-next" type="button" aria-label="Next day">+ 1d</button></div><label class="ct-date"><span data-en="Jump to date" data-bg="Избери дата">Jump to date</span><input id="ct-date" type="date" min="1900-01-01" max="2100-12-31" required></label><button id="ct-today" type="button" data-en="Today" data-bg="Днес">Today</button><label class="ct-speed"><span data-en="Speed" data-bg="Скорост">Speed</span><select id="ct-speed"><option value="1">1×</option><option value="4">4×</option><option value="12">12×</option></select></label></div>
+<div class="ct-range-row"><label for="ct-range" data-en="Move through time" data-bg="Движение във времето">Move through time</label><div class="ct-period" role="group" aria-label="Timeline window"><button type="button" data-period="7">7D</button><button type="button" data-period="30">30D</button><button type="button" data-period="90" aria-pressed="true">90D</button><button type="button" data-period="365">1Y</button></div></div>
+<input id="ct-range" type="range" min="0" max="90" step="1" value="45">
+<div class="ct-range-labels"><span id="ct-start">—</span><span id="ct-end">—</span></div>
+<p id="ct-notice" class="ct-notice" role="status"></p>
+</div>
+</section>
+<section class="ct-insights">
+<div class="ct-planets"><h2 data-en="The planetary paths" data-bg="Пътищата на планетите">The planetary paths</h2><p data-en="Choose a planet to highlight its path and see its position." data-bg="Избери планета, за да проследиш пътя и позицията ѝ.">Choose a planet to highlight its path and see its position.</p><div id="ct-planets" class="ct-planet-grid" role="group" aria-label="Planet focus"></div><button id="ct-all" type="button" class="ct-link" data-en="Show all paths" data-bg="Покажи всички пътища">Show all paths</button></div>
+<div class="ct-aspects"><h2 data-en="Celestial encounters" data-bg="Небесни срещи">Celestial encounters</h2><p id="ct-detail"></p><div class="ct-mode" role="group" aria-label="Aspect mode"><button id="ct-sky" type="button" aria-pressed="true" data-en="Sky aspects" data-bg="Аспекти на небето">Sky aspects</button><button id="ct-natal" type="button" aria-pressed="false" data-en="Compare birth sky" data-bg="Сравни с наталната карта">Compare birth sky</button></div><p id="ct-natal-note"></p><div id="ct-aspect-list" class="ct-aspect-list"></div><a id="ct-birth-link" href="/reading" hidden data-en="Create your birth sky first" data-bg="Първо създай наталната си карта">Create your birth sky first</a></div>
+</section>
+<details class="ct-method"><summary data-en="How the atlas works" data-bg="Как работи атласът">How the atlas works</summary><p data-en="This is a three-dimensional visualization of geocentric tropical zodiac longitude (angle) against time, not the physical distances between planets. Positions at 12:00 UTC come from Tajnstvo’s existing simplified astronomical engine (1900–2100, approximate, roughly ±1° for many bodies; accuracy varies). Curves between sampled dates are illustrative. Birth comparison uses the birth time and time zone from the reading in this browser session. Astrology is a symbolic practice, not a scientifically validated prediction method. No birth information is sent by this page." data-bg="Това е триизмерно изображение на геоцентричната тропическа зодиакална дължина (ъгъл) спрямо времето, а не физическите разстояния между планетите. Позициите към 12:00 UTC са изчислени чрез съществуващия опростен астрономически модел на Тайнството (1900–2100, приблизително, около ±1° за много тела; точността варира). Кривите между изчислените дати са илюстративни. Сравнението използва часа и часовата зона от наталната карта в текущата сесия на браузъра. Астрологията е символна практика, а не научно потвърден метод за предсказване. Тази страница не изпраща данни за раждането.">This is a three-dimensional visualization of geocentric tropical zodiac longitude (angle) against time, not the physical distances between planets. Positions at 12:00 UTC come from Tajnstvo’s existing simplified astronomical engine (1900–2100, approximate, roughly ±1° for many bodies; accuracy varies). Curves between sampled dates are illustrative. Birth comparison uses the birth time and time zone from the reading in this browser session. Astrology is a symbolic practice, not a scientifically validated prediction method. No birth information is sent by this page.</p></details>
+</main><footer class="ct-footer"><a href="/" class="ct-brand">TAJNSTVO</a><a href="/privacy" data-en="Privacy" data-bg="Поверителност">Privacy</a><p data-en="Look up. Take a moment." data-bg="Погледни нагоре. Отдели миг.">Look up. Take a moment.</p></footer>
+</body></html>
