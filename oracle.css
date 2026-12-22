@@ -42,3 +42,6 @@ body:not(.calm) .oracle #light:enabled:before{animation:spinStar 6s ease-in-out 
 @keyframes strokeIn{from{transform:rotate(-2deg) scaleX(0)}}
 @keyframes paperIn{from{opacity:.15;transform:translateY(12px) rotate(-1deg)}}
 @keyframes spinStar{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(180deg)}}
+.market main.oracle a.found{display:block;width:60px;height:60px;background:url(/wings-b.jpg) right bottom/200% 200%;border-radius:50%;box-shadow:0 0 24px #f4d79a44;position:absolute;right:5%;bottom:-27px;transition:transform .5s}
+.market main.oracle{position:relative}
+.market main.oracle a.found:hover,.market main.oracle a.found:focus-visible{transform:rotate(14deg) scale(1.13)}

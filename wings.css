@@ -1,0 +1,35 @@
+html body.market.angels:before{background:radial-gradient(ellipse at 29% 33%,#162b40,transparent 58%),#040b14}
+body.market main.wings{max-width:1220px;width:89%;margin:clamp(34px,5vw,86px) auto}
+.wingHero,.rituals{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.portrait{position:relative;box-shadow:0 22px 74px #0007;outline:1px solid #efcc854f;outline-offset:6px}
+.portrait canvas{display:block;width:100%;height:auto}
+#glints{position:absolute;inset:0;pointer-events:none}
+.market .wings h1,.market .wings #edition{font:13px/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#ead09d;margin:0 0 8px}
+.market .wings #edition{font-size:12px;color:#b1bfce;letter-spacing:.08em}
+.market .wings #who{font:normal clamp(55px,6.1vw,99px)/1 Georgia;margin:25px 0 8px;letter-spacing:-.04em}
+#quality{font:italic 26px Georgia;color:#efd1a0}
+.market .wings #tale{font:18px/1.62 Georgia;color:#ced5de;margin:23px 0}
+.wings blockquote{margin:21px 0 27px;padding:0 0 0 20px;border-left:1px solid #d5b579;font:italic clamp(23px,2.1vw,35px)/1.32 Georgia;color:#ffe9c3}
+.acts,.choices{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.wings a,.wings #resetDay,.wings details button{font:15px/1.55 system-ui;color:#efcf97;background:none;border:none;padding:6px 0}
+.wings #resetDay{margin-top:15px}
+.wings a:hover,.wings details button:hover,.wings #resetDay:hover{text-decoration:underline}
+.choices{margin:55px auto;justify-content:space-between;border-block:1px solid #e8c48640;padding:20px 0}
+.choices button{display:flex;gap:9px;align-items:center;background:none;border:0;color:#d9dce1;padding:7px 3px;font:18px Georgia}
+.choices canvas{width:44px;height:44px;object-fit:cover;border-radius:50%;opacity:.8}
+.choices button[aria-pressed=true],.choices button:hover{color:#ffdc94}
+.choices button[aria-pressed=true] canvas{outline:1px solid #ffdc94;outline-offset:3px;opacity:1}
+.rituals{align-items:start}.wings #discover{scroll-margin-top:100px}
+.market .wings h2{font-size:clamp(30px,3vw,46px)}
+.market .wings :is(.rituals,.post,.aside) :is(p,label),.market .wings #notice,.market .wings .aside{font:16px/1.6 system-ui;color:#c3ceda}
+.wings input,.wings textarea{display:block;width:100%;box-sizing:border-box;padding:14px;margin:12px 0 20px;font:16px/1.5 system-ui;resize:vertical}
+.wings .post{border-top:1px solid #e8c48640;margin:44px auto;padding:32px 0;max-width:780px}
+.wings #dear,.market .wings #reply,.wings #gift{font:italic 23px/1.45 Georgia;color:#ffdfa9;display:block;margin:20px 0}
+.wings #gift{max-width:760px;margin:0 auto 50px;text-align:center}
+.wings details{border-bottom:1px solid #ddbf8050;padding:16px 0}
+.wings summary{cursor:pointer;font:20px Georgia;color:#eed2ac}
+.wings details p{white-space:pre-wrap;overflow-wrap:anywhere}
+.wings details button{margin-right:24px}
+.wings .aside{text-align:center}
+@media(max-width:840px){.wingHero,.rituals{grid-template-columns:minmax(0,1fr);gap:30px}.portrait{width:min(86%,398px);margin:auto}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:32px 0}.choices button{font-size:16px}.choices canvas{width:36px;height:36px}.market .wings #who{margin-top:12px}.market .wings #tale{margin:14px 0}.market .wings .btn{font-size:15px;padding:12px 17px}.verse{text-align:center}.acts{justify-content:center}.wings blockquote{padding:0;border:0}.wings .post{margin-top:25px}.wings #gift{font-size:20px}.market .wings #edition{font-size:11px}}
+.wingHero{scroll-margin-top:100px}
