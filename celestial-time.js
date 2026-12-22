@@ -55,7 +55,7 @@ function projection(p){if(mode==='2d'){const s=Math.min(W,H)*.34*zoom;return {x:
 function project(lon,r,t){return projection(point(lon,r,t))}
 function line(points,color,width=1,dash=[]){if(points.length<2)return;ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(points[0].x,points[0].y);for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([])}
 function ring(r,t,color,width=1){let pts=[];for(let n=0;n<=96;n++)pts.push(project(n*360/96,r,t));line(pts,color,width)}
-function label(str,p,color='#cbd7e0',size=12){ctx.font=size+'px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(str,p.x,p.y)}
+function label(str,p,color='#cbd7e0',size=12){ctx.font=size+'px '+(/[♈-♓☉☾☿♀♂♃♄♅♆]/.test(str)?'"DejaVu Sans", "Noto Sans Symbols 2", "Segoe UI Symbol", serif':'system-ui, sans-serif');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(str,p.x,p.y)}
 function glow(p,col,r=3.5){ctx.beginPath();ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=12;ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
 const stars=Array.from({length:220},(_,i)=>{const a=Math.sin((i+1)*127.1)*43758.5453,b=Math.sin((i+1)*269.5)*43758.5453;return {x:a-Math.floor(a),y:b-Math.floor(b),r:i%31===0?1.25:.55,alpha:.12+(i%7)*.055}});
 function draw(){
@@ -71,7 +71,7 @@ for(const k of keys){const pts=frames.map(f=>project(longitude(k,f.chart),.91,2*
 }
 ring(1.09,t,'#c7ab8455',1);ring(1,t,'#e5c998cc',1.7);ring(.80,t,'#b9d1df48',1);ring(.18,t,'#c2d5e22a',.7);
 for(let n=0;n<72;n++){const a=n*5;line([project(a,n%6===0?1.09:1.045,t),project(a,1,t)],n%6===0?'#f4dbafbc':'#d8cbb958',n%6===0?1:.75)}
-for(let n=0;n<12;n++){line([project(n*30,.18,t),project(n*30,.8,t)],'#b2cbdb24',.65);label(SIGNS[n],project(n*30+15,1.18,t),'#f4dbae',W<470?15:19)}
+for(let n=0;n<12;n++){line([project(n*30,.18,t),project(n*30,.8,t)],'#b2cbdb24',.65);label(SIGNS[n]+'\uFE0E',project(n*30+15,1.18,t),'#f4dbae',W<470?15:19)}
 const natalActive=compare&&natal;
 for(const a of aspects().slice(0,9)){line([project(chart[a.transit].lon,.91,t),project((natalActive?natal:chart)[a.natal].lon,natalActive?1.045:.91,t)],a.aspect.tone+'77',.95,natalActive?[4,4]:[])}
 if(natalActive){for(const k of keys){const p=project(natal[k].lon,1.045,t);ctx.beginPath();ctx.strokeStyle=COLORS[k];ctx.lineWidth=1.25;ctx.arc(p.x,p.y,3,0,2*Math.PI);ctx.stroke()}}
