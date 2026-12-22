@@ -4,7 +4,7 @@
 body{background:#070e17;color:#f5eee2}
 header{background:#030912;overflow:hidden}
 header:before{display:none}
-#space{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030710cf,transparent 58%),url(/orbit.jpg) center/100% 100% no-repeat}
+#space{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030710cf,transparent 58%),radial-gradient(ellipse at 68% 48%,#112a40,transparent 58%) center/100% 100% no-repeat}
 canvas{width:100%;height:100%;position:absolute;inset:0}
 nav{height:86px;border-color:#ecd5a735}
 nav>a{font-size:23px;letter-spacing:3px;text-transform:uppercase}
@@ -24,7 +24,7 @@ article p{font:18px/1.65 Arial,sans-serif;color:#d0d5da;max-width:min(395px,40vw
 .pin:hover:before{background-color:#d6b77d55}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #feda9e17}}
 .still .pin:before{animation:none}
-#sat{left:73%;top:61%}#nep{left:51%;top:84%}#mar{left:88%;top:24%}
+#nep{left:51%;top:84%}#mar{left:88%;top:24%}
 #down{position:absolute;bottom:32px;left:6.5%;font:14px Arial;letter-spacing:.5px;color:#dfc8a4}
 #down:before{content:'↓';margin-right:12px}
 h2{font-size:clamp(34px,3.8vw,60px)}
@@ -36,20 +36,23 @@ output,#more a:after,#more button:after{color:#e9cca0}
 footer{color:#adb8c2}
 dialog{background:#0b1825;color:#f4ebde;border:1px solid #e1c59a66}
 dialog h2,dialog button{color:#eaca99}dialog p{margin-bottom:0}
-@media(min-width:761px) and (max-width:1120px){#space{background-size:100% 100%,auto 100%;background-position:center,65% center}nav div{gap:16px}nav>a{font-size:18px}#mar{left:84%}#sat{left:74%}h1{font-size:5.7vw}}
+@media(min-width:761px) and (max-width:1120px){#space{background-size:100% 100%,auto 100%;background-position:center,65% center}nav div{gap:16px}nav>a{font-size:18px}#mar{left:84%}h1{font-size:5.7vw}}
 @media(max-width:760px){nav{height:66px}nav>a{font-size:16px;letter-spacing:1.5px}nav b{font-size:18px}nav div a:last-of-type{display:none}nav div{gap:16px}#motion{width:34px;height:34px}
 article{padding:36px 0 calc(83vw + 54px);text-align:center}
 h1{font-size:clamp(38px,10.7vw,60px)}
 article p{margin:18px auto 23px;font:16px/1.5 Arial;max-width:355px}
-#space{inset:auto 0 0;height:calc(83vw + 60px);background-size:100% 100%,200% auto;background-position:center,96% center;background-image:linear-gradient(#030912,transparent 22%,transparent 80%,#070e17),url(/orbit.jpg)}
-#sat{left:48%;top:60%}#nep{left:12%;top:78%}#mar{left:76%;top:19%}.pin{font-size:10px;letter-spacing:1px;gap:6px}
+#space{inset:auto 0 0;height:calc(83vw + 60px);background-size:100% 100%,200% auto;background-position:center,96% center;background-image:linear-gradient(#030912,transparent 22%,transparent 80%,#070e17),radial-gradient(ellipse at 68% 48%,#112a40,transparent 58%)}
+#nep{left:12%;top:78%}#mar{left:76%;top:19%}.pin{font-size:10px;letter-spacing:1px;gap:6px}
 #down{bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap}
 .cta{font-size:15px}header{background:radial-gradient(ellipse at 50% 20%,#0d1b2b,transparent 36%),#030912}}
 @media(prefers-reduced-motion:reduce){.pin:before{animation:none}}
-@media(min-width:761px){#space{background-size:100% 100%,cover;background-position:center,70% center}#nep{left:45%;top:86%}#sat{top:68%}}
-@media(max-width:760px){#nep{top:86%;left:10%}#sat{top:65%}}
+@media(min-width:761px){#space{background-size:100% 100%,cover;background-position:center,70% center}#nep{left:45%;top:86%}}
+@media(max-width:760px){#nep{top:86%;left:10%}}
 
 nav>a{display:flex;align-items:center;gap:10px}footer em{font-style:normal}footer small{font-size:13px}
 @media(max-width:400px){nav>a{font-size:14px;gap:5px}nav div{gap:10px}}
 @media(min-width:761px){#space{background-size:100% 100%,max(100vw,1350px) auto;background-position:center,70% center}}
 @media(min-width:355px) and (max-width:760px){nav div a:last-of-type{display:block;font-size:13px}nav div{gap:11px}nav>a{gap:4px;font-size:14px}nav>a img{width:24px}}
+
+#space{background-size:100% 100%;background-position:center}
+@media(max-width:760px){#space{height:calc(57vw + 76px)}article{padding-bottom:calc(57vw + 70px)}#mar{top:26%;left:74%}#nep{top:72%;left:17%}}

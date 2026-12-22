@@ -11,8 +11,8 @@ const lines=[['Спомни си с кого последно гледа зве�
 document.querySelector('#letter').onclick=e=>{d.querySelector('h2').textContent=e.target.textContent;d.querySelector('p').textContent=lines[l][Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)%3];d.showModal()};d.querySelector('button').onclick=()=>d.close()
 const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),motion=document.querySelector('#motion'),pins=all('.pin')
 let w,h,t=0,last=0,stop=matchMedia('(prefers-reduced-motion: reduce)').matches,raf
-const names=[['Сатурн','Нептун','Марс'],['Saturn','Neptune','Mars']]
-const words=[['Сатурн обикаля Слънцето за близо 30 земни години.\n\nКакво в живота ти заслужава повече време, отколкото му даваш сега?','Светлината от Слънцето пътува повече от четири часа до Нептун.\n\nЧии думи стигнаха до теб много след като ги чу?','На Марс залезът е син около Слънцето.\n\nКое познато място би искал да видиш през чужди очи?'],['Saturn takes nearly 30 Earth years to orbit the Sun.\n\nWhat in your life deserves more time than you give it?','Sunlight takes over four hours to reach Neptune.\n\nWhose words reached you long after you heard them?','On Mars, the sky near the setting Sun turns blue.\n\nWhat familiar place would you like to see through someone else’s eyes?']]
+const names=[['Нептун','Марс'],['Neptune','Mars']]
+const words=[['Светлината от Слънцето пътува повече от четири часа до Нептун.\n\nЧии думи стигнаха до теб много след като ги чу?','На Марс залезът е син около Слънцето.\n\nКое познато място би искал да видиш през чужди очи?'],['Sunlight takes over four hours to reach Neptune.\n\nWhose words reached you long after you heard them?','On Mars, the sky near the setting Sun turns blue.\n\nWhat familiar place would you like to see through someone else’s eyes?']]
 pins.forEach((p,i)=>p.onclick=()=>{d.querySelector('h2').textContent=names[l][i];d.querySelector('p').textContent=words[l][i];d.showModal()})
 function labels(){pins.forEach((p,i)=>p.textContent=names[l][i]);motion.textContent=stop?'▶':'Ⅱ';motion.title=motion.ariaLabel=(l?['Pause motion','Resume motion']:['Спри движението','Пусни движението'])[+stop];document.querySelector('#down').textContent=l?'Time for yourself':'Време за себе си';document.body.classList.toggle('still',stop)}
 document.querySelector('#lang').addEventListener('click',labels)
@@ -26,12 +26,31 @@ function world(blue){
  c.putImageData(im,0,0);return a
 }
 const planets=[world(true),world(false)]
+const dust=document.createElement('canvas')
+function galaxy(){
+ dust.width=Math.round(w);dust.height=Math.round(h)
+ const g=dust.getContext('2d'),mobile=w<=760
+ let seed=501;const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ g.globalCompositeOperation="lighter"
+ for(let j=0;j<12500;j++){
+ const u=rand(),x=w*(mobile?u:.32+.72*u),spread=(rand()+rand()+rand()-1.5)
+ const y=h*(.98-.95*u+.08*Math.sin(u*6)+spread*.235)
+ if(j<280){
+ const radius=(.025+rand()*.1)*h,halo=g.createRadialGradient(x,y,0,x,y,radius)
+ halo.addColorStop(0,j%4?'rgba(75,148,204,.041)':'rgba(248,193,142,.04)')
+ halo.addColorStop(1,'transparent');g.fillStyle=halo;g.fillRect(x-radius,y-radius,2*radius,2*radius)
+ }else{
+ g.globalAlpha=rand()*.62;g.fillStyle=j%3?'#afdbff':'#ffe6c1'
+ const size=.25+rand()**7*1.1;g.fillRect(x,y,size,size)
+ }
+ }
+}
 function draw(){
- ctx.clearRect(0,0,w,h)
+ ctx.clearRect(0,0,w,h);ctx.drawImage(dust,0,0,w,h)
  const mobile=w<=760
  for(const [a,b,r,k] of stars){
  let x=((a+.0009*t*(1+r))%1)*w,y=b*h
- if(((x/w-(mobile?.51:.73))/.22)**2+((b-.48)/.25)**2<1 && (mobile||Math.abs(x/w-.73)<.125))continue
+
  ctx.globalAlpha=(.46+.37*Math.sin(k+t*(.4+r)))*(mobile||a>.46?1:.54)
  ctx.fillStyle=k>3?'#fff1c8':'#d2edff';ctx.beginPath();ctx.arc(x,y,.37+r*1.1,0,7);ctx.fill()
  if(r>.93){ctx.fillRect(x-4,y-.3,8,.6);ctx.fillRect(x-.3,y-4,.6,8)}
@@ -40,13 +59,13 @@ function draw(){
  const points=[[0,0],[.15,.095],[.33,.11],[.49,.28],[.51,.49],[.91,.54],[1,.26],[.49,.28]];const size=mobile?w*.21:Math.min(w*.115,155);ctx.beginPath();ctx.strokeStyle="#c7ddff";ctx.lineWidth=.75;ctx.globalAlpha=.38+.25*Math.sin(t*.64);ctx.fillStyle="#f6e8cd";for(const [u,v] of points){const x=(mobile?.075:.411)*w+size*u,y=h*(mobile?.14:.24)+size*v+4*Math.sin(t*.36);ctx.lineTo(x,y);ctx.fillRect(x-1.6,y-1.6,3.2,3.2)}ctx.stroke();ctx.globalAlpha=1
  let f=((t+2)%8)/1.35
  if(f<1){let x=w*(.59-.31*f),y=h*(.04+.27*f),g=ctx.createLinearGradient(x,y,x+90,y-39);g.addColorStop(0,'#fffae4');g.addColorStop(1,'#ffffff00');ctx.globalAlpha=Math.sin(f*Math.PI);ctx.strokeStyle=g;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+90,y-39);ctx.stroke();ctx.globalAlpha=1}
- planets.forEach((planet,i)=>{let r=mobile?(i?17:19):Math.min(w*.034,i?31:50),x=pins[i+1].offsetLeft+Math.sin(.19*t+i)*r*.35,y=pins[i+1].offsetTop-r-14+Math.cos(.28*t+i)*r*.15;ctx.drawImage(planet,x-r,y-r,2*r,2*r)})
+ planets.forEach((planet,i)=>{let r=mobile?(i?17:19):Math.min(w*.034,i?31:50),x=pins[i].offsetLeft+Math.sin(.19*t+i)*r*.35,y=pins[i].offsetTop-r-14+Math.cos(.28*t+i)*r*.15;ctx.drawImage(planet,x-r,y-r,2*r,2*r)})
 }
 function tick(now){if(stop||document.hidden)return;if(now-last>=33){t+=Math.min(.08,(now-last)/1000);last=now;draw()}raf=requestAnimationFrame(tick)}
 function start(){cancelAnimationFrame(raf);labels();draw();if(!stop&&!document.hidden)raf=requestAnimationFrame(tick)}
 motion.onclick=()=>{stop=!stop;try{localStorage.setItem('tajnstvo:sky',stop?'off':'on')}catch{}start()}
 document.addEventListener('visibilitychange',start)
-new ResizeObserver(()=>{w=cv.clientWidth;h=cv.clientHeight;let scale=Math.min(devicePixelRatio,1.6);cv.width=w*scale;cv.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);start()}).observe(cv)
+new ResizeObserver(()=>{w=cv.clientWidth;h=cv.clientHeight;let scale=Math.min(devicePixelRatio,1.6);cv.width=w*scale;cv.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);galaxy();start()}).observe(cv)
 
 try{
 if(localStorage.getItem('tajnstvo:sky')==='off')stop=true
